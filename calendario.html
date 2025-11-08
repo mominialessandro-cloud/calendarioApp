@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <title>Calendario Thunkable</title>
 
-  <!-- FullCalendar CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.7/main.min.css" rel="stylesheet">
+  <!-- FullCalendar CSS v5 -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
 
-  <!-- FullCalendar JS -->
-  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.7/main.min.js"></script>
+  <!-- FullCalendar JS v5 -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
 
   <style>
     body {
@@ -31,15 +31,16 @@
       var calendarEl = document.getElementById('calendar');
 
       var calendar = new FullCalendar.Calendar(calendarEl, {
-        initialView: 'dayGridMonth',
+        initialView: 'dayGridMonth', // vista mensile
         headerToolbar: {
           left: 'prev,next today',
           center: 'title',
           right: ''
         },
+        height: 'auto', // si adatta allo schermo
         dateClick: function(info) {
-          // Invio della data selezionata a Thunkable
-          var date = info.dateStr; // formato YYYY-MM-DD
+          // invia la data a Thunkable
+          var date = info.dateStr; // YYYY-MM-DD
           window.location.href = 'thunkable://GiornoDettaglio?data=' + date;
         }
       });
